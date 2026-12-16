@@ -1,0 +1,204 @@
+/* PORTADA / INDEX PRINCIPAL (Javier Gonzalez Jimenez) */
+
+/* RESETEO: quita márgenes y rellenos por defecto y hace que el ancho incluya padding y borde */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIABLES: colores en hexadecimal, RGB y OKLCH y fuentes de Google Fonts */
+:root {
+  --principal: #5b2a86;                 /* HEXADECIMAL: morado */
+  --oscuro: #34174f;                    /* HEXADECIMAL: morado oscuro */
+  --fondo: rgb(245, 240, 250);          /* RGB: fondo lila muy claro */
+  --texto: rgb(40, 30, 55);             /* RGB: texto morado casi negro */
+  --acento: oklch(0.8 0.12 310);        /* OKLCH: lila */
+  --hover: #34174f;                     /* HEXADECIMAL: color al pasar el ratón */
+  --fuente-titulos: "Playfair Display", Georgia, serif;   /* Google Fonts para títulos */
+  --fuente-texto: "Lato", Arial, sans-serif;               /* Google Fonts para el texto */
+}
+
+/* CUERPO: fuente, color de texto y fondo de toda la página */
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+  padding: 1rem;
+}
+
+/* TÍTULOS: tipografía Google Fonts para h1, h2 y h3 */
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+}
+
+/* TÍTULO PRINCIPAL: grande y TEXTO CENTRADO */
+h1 {
+  font-size: 2.2rem;
+  text-align: center;
+}
+
+/* ID: nombre del alumno en la cabecera, con letras separadas */
+#nombre-alumno {
+  letter-spacing: 0.1em;
+}
+
+/* CABECERA: caja centrada con degradado, borde, relleno y margen (modelo de cajas) */
+header {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  border: 0.2rem solid var(--acento);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--oscuro), var(--principal));
+  color: rgb(255, 255, 255);
+  text-align: center;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.25);
+}
+
+/* MENÚ: caja centrada con borde, relleno y margen */
+nav {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 1rem;
+  border: 0.15rem solid var(--principal);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+/* LISTA DEL MENÚ: sin viñetas, en fila y centrada */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ENLACES DEL MENÚ: SIN SUBRAYADO y con forma de botón */
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  color: rgb(255, 255, 255);
+  background-color: var(--principal);
+  padding: 0.5em 1em;
+  border-radius: 2em;
+  transition: background-color 0.3s;
+}
+
+/* ENLACES DEL MENÚ AL PASAR EL RATÓN: cambian de color */
+nav a:hover {
+  background-color: var(--hover);
+}
+
+/* CONTENIDO PRINCIPAL: caja blanca centrada con borde, relleno, margen y sombra */
+main {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 2rem;
+  border: 0.15rem solid var(--principal);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.15);
+}
+
+/* PIE DE PÁGINA: caja centrada, texto centrado y letra pequeña */
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border-top: 0.2rem solid var(--principal);
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--oscuro);
+}
+
+/* PÁRRAFOS: separación inferior */
+p {
+  margin-bottom: 1em;
+}
+
+/* SUBTÍTULOS: centrados, con color principal y línea inferior */
+h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--principal);
+  margin: 1.5em 0 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 0.15em dashed var(--acento);
+}
+
+/* PRIMER SUBTÍTULO: sin margen superior dentro de la caja */
+main h2:first-child {
+  margin-top: 0;
+}
+
+/* CLASE ICONO: ajusta los iconos de Google Fonts (Material Symbols) junto al texto */
+.icono {
+  vertical-align: middle;
+  font-size: 1.3em;
+  margin-right: 0.2em;
+}
+
+/* LISTAS NO ORDENADAS: el círculo por defecto se cambia por un CUADRADO */
+main ul {
+  list-style-type: square;
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* VIÑETAS CUADRADAS: pintadas en el color principal */
+main ul li::marker {
+  color: var(--principal);
+}
+
+/* ELEMENTOS DE LISTA: pequeña separación entre ellos */
+li {
+  margin-bottom: 0.4em;
+}
+
+/* ENLACES DEL CONTENIDO: color principal y negrita */
+main a {
+  color: var(--principal);
+  font-weight: 700;
+}
+
+/* ENLACES DEL CONTENIDO AL PASAR EL RATÓN: cambian de color */
+main a:hover {
+  color: var(--hover);
+}
+
+/* CLASE CAJA DE PORTADA: tarjeta centrada de la página principal */
+.caja-portada {
+  max-width: 24rem;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 0.2rem solid var(--principal);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, oklch(0.95 0.05 310), rgb(255, 255, 255));
+  text-align: center;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.2);
+}
+
+/* TÍTULO DE LA CAJA DE PORTADA: grande y en color principal */
+.caja-portada h3 {
+  font-size: 2.2rem;
+  color: var(--principal);
+}
+
+/* ADAPTACIÓN A MÓVIL */
+@media (max-width: 40em) {
+  /* TÍTULO EN MÓVIL: letra más pequeña */
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  /* CONTENIDO EN MÓVIL: menos relleno */
+  main {
+    padding: 1rem;
+  }
+}

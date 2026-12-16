@@ -1,38 +1,220 @@
+/* HORARIO / INDEX (Javier Gonzalez Jimenez) */
+
+/* RESETEO: quita márgenes y rellenos por defecto y hace que el ancho incluya padding y borde */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIABLES: colores en hexadecimal, RGB y OKLCH y fuentes de Google Fonts */
+:root {
+  --principal: #2f6b4f;                 /* HEXADECIMAL: verde bosque */
+  --oscuro: #1b4332;                    /* HEXADECIMAL: verde oscuro */
+  --fondo: rgb(238, 247, 241);          /* RGB: fondo verde muy claro */
+  --texto: rgb(28, 45, 36);             /* RGB: texto verde casi negro */
+  --acento: oklch(0.82 0.14 150);       /* OKLCH: verde menta */
+  --hover: #1b4332;                     /* HEXADECIMAL: color al pasar el ratón */
+  --fuente-titulos: "Playfair Display", Georgia, serif;   /* Google Fonts para títulos */
+  --fuente-texto: "Lato", Arial, sans-serif;               /* Google Fonts para el texto */
+}
+
+/* CUERPO: fuente, color de texto y fondo de toda la página */
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+  padding: 1rem;
+}
+
+/* TÍTULOS: tipografía Google Fonts para h1, h2 y h3 */
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+}
+
+/* TÍTULO PRINCIPAL: grande y TEXTO CENTRADO */
+h1 {
+  font-size: 2.2rem;
+  text-align: center;
+}
+
+/* CABECERA: caja centrada con degradado, borde, relleno y margen (modelo de cajas) */
+header {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  border: 0.2rem solid var(--acento);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--oscuro), var(--principal));
+  color: rgb(255, 255, 255);
+  text-align: center;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.25);
+}
+
+/* MENÚ: caja centrada con borde, relleno y margen */
+nav {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 1rem;
+  border: 0.15rem solid var(--principal);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+/* LISTA DEL MENÚ: sin viñetas, en fila y centrada */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ENLACES DEL MENÚ: SIN SUBRAYADO y con forma de botón */
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  color: rgb(255, 255, 255);
+  background-color: var(--principal);
+  padding: 0.5em 1em;
+  border-radius: 2em;
+  transition: background-color 0.3s;
+}
+
+/* ENLACES DEL MENÚ AL PASAR EL RATÓN: cambian de color */
+nav a:hover {
+  background-color: var(--hover);
+}
+
+/* CONTENIDO PRINCIPAL: caja blanca centrada con borde, relleno, margen y sombra */
+main {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 2rem;
+  border: 0.15rem solid var(--principal);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.15);
+}
+
+/* PIE DE PÁGINA: caja centrada, texto centrado y letra pequeña */
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border-top: 0.2rem solid var(--principal);
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--oscuro);
+}
+
+/* PÁRRAFOS: separación inferior */
+p {
+  margin-bottom: 1em;
+}
+
+/* SUBTÍTULOS: centrados, con color principal y línea inferior */
+h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--principal);
+  margin: 1.5em 0 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 0.15em dashed var(--acento);
+}
+
+/* PRIMER SUBTÍTULO: sin margen superior dentro de la caja */
+main h2:first-child {
+  margin-top: 0;
+}
+
+/* CLASE ICONO: ajusta los iconos de Google Fonts (Material Symbols) junto al texto */
+.icono {
+  vertical-align: middle;
+  font-size: 1.3em;
+  margin-right: 0.2em;
+}
+
+/* TABLA: ocupa todo el ancho, ELEMENTO CENTRADO, bordes unidos */
 table {
-    border-collapse: collapse;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 800px;
-    background-color: rgb(255, 255, 255);
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background-color: rgb(255, 255, 255);
 }
 
-th, td {
-    padding: 10px 15px;
-    text-align: center;
-    border: 1px solid rgb(200, 200, 200);
-}
-
-th {
-    background-color: rgb(180, 60, 60);
-    color: rgb(255, 255, 255);
-    font-size: 1.1rem;
-}
-
-tfoot td {
-    background-color: rgb(150, 200, 150);
-    font-weight: bold;
-    text-align: center;
-}
-
-.recreo {
-    background-color: rgb(255, 230, 150);
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
+/* TÍTULO DE LA TABLA (caption): en negrita y separado de la tabla */
 caption {
-    font-weight: bold;
-    margin-bottom: 10px;
-    font-size: 1.2rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 0.6em;
+  color: var(--oscuro);
 }
 
+/* CELDAS (th y td): TEXTO CENTRADO, relleno y borde fino */
+th, td {
+  padding: 0.7em 1em;
+  text-align: center;
+  border: 0.1em solid oklch(0.8 0.05 60);
+}
+
+/* CABECERA DE LA TABLA: fondo de color principal con letra blanca */
+thead th {
+  background-color: var(--principal);
+  color: rgb(255, 255, 255);
+  font-size: 1.1rem;
+}
+
+/* FILAS IMPARES: fondo claro */
+tbody tr:nth-child(odd) {
+  background-color: rgb(255, 250, 238);
+}
+
+/* FILAS PARES: fondo de otro color (distinto a las impares) */
+tbody tr:nth-child(even) {
+  background-color: oklch(0.93 0.07 85);
+}
+
+/* EFECTO HOVER: la fila bajo el ratón se resalta */
+tbody tr:hover {
+  background-color: oklch(0.8 0.12 60);
+  transition: background-color 0.3s;
+}
+
+/* PRIMERA COLUMNA (turno u hora): en negrita */
+tbody td:first-child {
+  font-weight: 700;
+}
+
+/* PIE DE TABLA: fondo oscuro con letra blanca */
+tfoot td {
+  background-color: var(--oscuro);
+  color: rgb(255, 255, 255);
+  font-weight: 700;
+}
+
+/* CLASE RECREO: fila del recreo, en dorado */
+.recreo {
+  background-color: oklch(0.88 0.14 95);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* ADAPTACIÓN A MÓVIL */
+@media (max-width: 40em) {
+  /* TÍTULO EN MÓVIL: letra más pequeña */
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  /* CONTENIDO EN MÓVIL: menos relleno */
+  main {
+    padding: 1rem;
+  }
+}

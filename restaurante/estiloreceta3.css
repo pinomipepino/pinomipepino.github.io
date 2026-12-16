@@ -1,0 +1,192 @@
+/* RESTAURANTE / RECETA 3 (TORREZNOS) (Javier Gonzalez Jimenez) */
+
+/* RESETEO: quita márgenes y rellenos por defecto y hace que el ancho incluya padding y borde */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIABLES: colores en hexadecimal, RGB y OKLCH y fuentes de Google Fonts */
+:root {
+  --principal: #a5311c;                 /* HEXADECIMAL: rojo pimentón */
+  --oscuro: #6e1d0f;                    /* HEXADECIMAL: rojo muy oscuro */
+  --fondo: rgb(251, 244, 230);          /* RGB: fondo crema */
+  --texto: rgb(60, 36, 28);             /* RGB: marrón oscuro para el texto */
+  --acento: oklch(0.82 0.16 85);        /* OKLCH: amarillo azafrán */
+  --hover: oklch(0.55 0.09 130);        /* OKLCH: verde oliva al pasar el ratón */
+  --fuente-titulos: "Playfair Display", Georgia, serif;   /* Google Fonts para títulos */
+  --fuente-texto: "Lato", Arial, sans-serif;               /* Google Fonts para el texto */
+}
+
+/* CUERPO: fuente, color de texto y fondo de toda la página */
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+  background-image: radial-gradient(oklch(0.9 0.05 85) 0.1em, transparent 0.1em);
+  background-size: 1.5em 1.5em;
+  padding: 1rem;
+}
+
+/* TÍTULOS: tipografía Google Fonts para h1, h2 y h3 */
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+}
+
+/* TÍTULO PRINCIPAL: grande y TEXTO CENTRADO */
+h1 {
+  font-size: 2.2rem;
+  text-align: center;
+}
+
+/* CABECERA: caja centrada con degradado, borde, relleno y margen (modelo de cajas) */
+header {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  border: 0.2rem solid var(--acento);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--oscuro), var(--principal));
+  color: rgb(255, 255, 255);
+  text-align: center;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.25);
+}
+
+/* MENÚ: caja centrada con borde, relleno y margen */
+nav {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 1rem;
+  border: 0.15rem solid var(--principal);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+/* LISTA DEL MENÚ: sin viñetas, en fila y centrada */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ENLACES DEL MENÚ: SIN SUBRAYADO y con forma de botón */
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  color: rgb(255, 255, 255);
+  background-color: var(--principal);
+  padding: 0.5em 1em;
+  border-radius: 2em;
+  transition: background-color 0.3s;
+}
+
+/* ENLACES DEL MENÚ AL PASAR EL RATÓN: cambian de color */
+nav a:hover {
+  background-color: var(--hover);
+}
+
+/* CONTENIDO PRINCIPAL: caja blanca centrada con borde, relleno, margen y sombra */
+main {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 2rem;
+  border: 0.15rem solid var(--principal);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.15);
+}
+
+/* PIE DE PÁGINA: caja centrada, texto centrado y letra pequeña */
+footer {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border-top: 0.2rem solid var(--principal);
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--oscuro);
+}
+
+/* PÁRRAFOS: separación inferior */
+p {
+  margin-bottom: 1em;
+}
+
+/* SUBTÍTULOS: centrados, con color principal y línea inferior */
+h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--principal);
+  margin: 1.5em 0 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 0.15em dashed var(--acento);
+}
+
+/* PRIMER SUBTÍTULO: sin margen superior dentro de la caja */
+main h2:first-child {
+  margin-top: 0;
+}
+
+/* LISTAS NO ORDENADAS: el círculo por defecto se cambia por un CUADRADO */
+main ul {
+  list-style-type: square;
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* VIÑETAS CUADRADAS: pintadas en el color principal */
+main ul li::marker {
+  color: var(--principal);
+}
+
+/* ELEMENTOS DE LISTA: pequeña separación entre ellos */
+li {
+  margin-bottom: 0.4em;
+}
+
+/* LISTAS ORDENADAS: sangría y separación */
+main ol {
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ENLACES DEL CONTENIDO: color principal y negrita */
+main a {
+  color: var(--principal);
+  font-weight: 700;
+}
+
+/* ENLACES DEL CONTENIDO AL PASAR EL RATÓN: cambian de color */
+main a:hover {
+  color: var(--hover);
+}
+
+/* IMÁGENES DEL CONTENIDO: ELEMENTO CENTRADO, adaptables y con sombra */
+main img {
+  display: block;
+  margin: 0 auto 1.5rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.3rem 0.8rem rgb(0 0 0 / 0.3);
+}
+
+/* ADAPTACIÓN A MÓVIL */
+@media (max-width: 40em) {
+  /* TÍTULO EN MÓVIL: letra más pequeña */
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  /* CONTENIDO EN MÓVIL: menos relleno */
+  main {
+    padding: 1rem;
+  }
+}

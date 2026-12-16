@@ -1,1 +1,95 @@
- 
+ /* =====================================================================
+   CASA FRASCO - Hoja de estilos del sitio (Javier Gonzalez Jimenez)
+   Todas las reglas llevan su comentario explicativo.
+   ===================================================================== */
+
+/* RESETEO: quita márgenes y rellenos por defecto y hace que el ancho incluya padding y borde */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIABLES: paleta de colores en tres formatos (hexadecimal, RGB y OKLCH) y fuentes de Google Fonts */
+:root {
+  --rojo: #a5311c;                      /* HEXADECIMAL: rojo pimentón */
+  --rojo-oscuro: #6e1d0f;               /* HEXADECIMAL: rojo muy oscuro */
+  --crema: rgb(251, 244, 230);          /* RGB: fondo crema */
+  --texto: rgb(60, 36, 28);             /* RGB: marrón oscuro para el texto */
+  --azafran: oklch(0.82 0.16 85);       /* OKLCH: amarillo azafrán */
+  --oliva: oklch(0.55 0.09 130);        /* OKLCH: verde oliva */
+  --fuente-titulos: "Playfair Display", Georgia, serif;   /* Google Fonts para títulos */
+  --fuente-texto: "Lato", Arial, sans-serif;               /* Google Fonts para el texto */
+}
+
+/* CUERPO: fuente, color de texto y fondo crema de toda la página */
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--crema);
+  background-image: radial-gradient(oklch(0.9 0.05 85) 0.1em, transparent 0.1em);
+  background-size: 1.5em 1.5em;
+  padding: 1rem;
+}
+
+/* TÍTULOS: tipografía Google Fonts "Playfair Display" para h1, h2 y h3 */
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+}
+
+/* TÍTULO PRINCIPAL: tamaño grande y TEXTO CENTRADO */
+h1 {
+  font-size: 2.4rem;
+  text-align: center;
+  text-shadow: 0.05em 0.05em 0.15em rgb(0 0 0 / 0.4);
+}
+
+/* ID: título del restaurante en mayúsculas y con letras separadas */
+#titulo-restaurante {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* SUBTÍTULOS: centrados, en rojo y con línea discontinua inferior */
+h2 {
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--rojo);
+  margin: 1.5em 0 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 0.15em dashed var(--azafran);
+}
+
+/* PRIMER SUBTÍTULO: sin margen superior para que no se separe del borde de la caja */
+main h2:first-child {
+  margin-top: 0;
+}
+
+/* ---------- MODELO DE CAJAS (padding, border y margin) ---------- */
+
+/* CABECERA: contenedor centrado con degradado, borde, relleno y margen */
+header {
+  max-width: 60rem;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  border: 0.2rem solid var(--azafran);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--rojo-oscuro), oklch(0.55 0.17 35));
+  color: var(--crema);
+  text-align: center;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.25);
+}
+
+/* IMAGEN DE CABECERA: elemento centrado, adaptable al ancho y con bordes redondeados */
+header img {
+  display: block;
+  margin: 1rem auto 0;
+  max-width: 100%;
+  height: auto;
+  border: 0.25rem solid var(--crema);
+  border-radius: 0.75rem;
+}
+
+/* MENÚ DE NAVEGACIÓN: caja
